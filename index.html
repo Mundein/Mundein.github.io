@@ -932,8 +932,17 @@
             padding: 8px 12px;
             display: inline-block;
         }
-        .job-head { display: flex; align-items: center; gap: 10px; }
-        .job-head .job-dates { margin-left: auto; }
+        .job-head {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            grid-template-areas: "title btn" "dates btn";
+            column-gap: 10px;
+            row-gap: 2px;
+            align-items: center;
+        }
+        .job-title { grid-area: title; }
+        .job-dates { grid-area: dates; }
+        .job-toggle { grid-area: btn; }
         .job-toggle {
             background: none;
             border: 1px solid rgba(255, 255, 255, 0.18);
