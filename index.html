@@ -27,8 +27,8 @@
             --accent: #ff5a36; /* Clean coral/orange tech accent matching resume style */
             --accent-glow: rgba(255, 90, 54, 0.15);
             --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --border-color: #1e293b;
+            --text-secondary: #a8b8cc;
+            --border-color: #2a3a56;
             --max-width: 1000px;
             --transition-speed: 0.2s;
         }
@@ -57,7 +57,7 @@
         header {
             position: sticky;
             top: 0;
-            background-color: rgba(11, 15, 25, 0.85);
+            background-color: rgba(11, 15, 25, 0.96);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-color);
@@ -202,7 +202,7 @@
             font-size: 0.95rem;
             font-weight: 500;
             text-decoration: none;
-            transition: all var(--transition-speed) ease;
+            transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease, border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
         }
 
         .btn-primary {
@@ -248,6 +248,7 @@
             position: relative; /* Setup relative base for absolute positioned WIP ribbon */
             overflow: hidden; /* Clips the diagonal ribbon so it sits neatly inside */
             transition: transform var(--transition-speed) ease, border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.40);
         }
 
         .wip-ribbon {
@@ -521,14 +522,14 @@
         .hero-inner {
             position: relative;
             z-index: 1;
-            background: rgba(9, 12, 20, 0.94);
-            border: 1px solid rgba(255, 255, 255, 0.09);
+            background: #090c14;
+            border: 1px solid rgba(255, 255, 255, 0.10);
             border-radius: 18px;
-            padding: 42px 46px;
+            padding: 44px 48px;
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
         }
         @media (max-width: 700px) {
-            .hero-inner { padding: 30px 24px; }
+            .hero-inner { padding: 32px 24px; }
         }
 
         /* Rotating operator size in the hero description */
@@ -855,8 +856,8 @@
         }
     
         /* ===== View selector (portfolio / consulting) ===== */
-        .view-switch { display: flex; justify-content: center; padding: 30px 20px 4px; position: relative; z-index: 2; }
-        .view-switch-inner { display: inline-flex; background: rgba(9, 12, 20, 0.88); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 4px; gap: 4px; }
+        .view-switch { display: flex; justify-content: center; padding: 32px 20px 8px; position: relative; z-index: 2; }
+        .view-switch-inner { display: inline-flex; background: #090c14; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 4px; gap: 4px; }
         .view-switch button { appearance: none; border: 0; background: transparent; color: var(--text-secondary); font: inherit; font-weight: 600; padding: 9px 28px; border-radius: 999px; cursor: pointer; }
         .view-switch button.active { background: var(--text-primary); color: #0b0f19; }
         body[data-view="portfolio"] .view-consulting { display: none !important; }
@@ -881,57 +882,111 @@
         .blog-list a:hover .blog-title { color: var(--accent); }
         .blog-excerpt { color: var(--text-secondary); margin: 0; }
 
-        /* ===== Readability panels (2026-12-14) =====
-           The brightened scene made bare section text hard to read, so the
-           text blocks sit on the same solid panels as the hero. The scene
-           stays visible in the gaps and margins around them. */
+        /* ===== Readability panels (2026-12-14, made fully solid 2026-12-15) =====
+           Card and panel fills are fully opaque: no translucency, so no
+           scene glyphs bleed through the fill and no tint muddies the text.
+           One system on both views: ink panels #090c14, raised cards
+           var(--bg-secondary), hairline borders, one soft shadow so each
+           surface reads as a solid object over the scene. The scene stays
+           visible in the gaps and margins around them. */
         .job {
-            background: rgba(9, 12, 20, 0.92);
+            background: #090c14;
             border: 1px solid rgba(255, 255, 255, 0.10);
             border-radius: 14px;
-            padding: 20px 22px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.40);
         }
         .blog-list {
-            background: rgba(9, 12, 20, 0.92);
+            background: #090c14;
             border: 1px solid rgba(255, 255, 255, 0.10);
             border-radius: 14px;
-            padding: 6px 22px;
+            padding: 8px 24px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.40);
         }
+        .blog-list li { padding: 16px 4px; }
         .projects-grid:not(.expanded) .project-extra { display: none; }
         .projects-toggle {
-            margin-top: 22px; background: none; border: 1px solid rgba(255,255,255,0.16);
-            color: var(--text); border-radius: 999px; padding: 8px 18px; cursor: pointer;
+            margin-top: 24px; background: #090c14; border: 1px solid rgba(255,255,255,0.16);
+            color: var(--text-primary); font-weight: 500; border-radius: 999px; padding: 8px 20px; cursor: pointer;
             font: inherit; font-size: 0.95rem;
         }
         .projects-toggle .chev { display: inline-block; transition: transform 0.2s ease; }
         .projects-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
         a.project-link-label { color: var(--accent); text-decoration: none; font-weight: 600; }
         .section-title {
-            background: rgba(9, 12, 20, 0.92);
+            background: #090c14;
             border: 1px solid rgba(255, 255, 255, 0.10);
             border-radius: 12px;
-            padding: 10px 18px;
+            padding: 12px 20px;
         }
+        /* The accent dash belonged to the pre-chip title treatment; inside
+           the chip it dangled disconnected below the panel. */
+        .section-title::after { display: none; }
         .section-intro {
-            background: rgba(9, 12, 20, 0.92);
+            background: #090c14;
             border: 1px solid rgba(255, 255, 255, 0.10);
             border-radius: 12px;
-            padding: 10px 16px;
+            padding: 12px 16px;
             width: fit-content;
         }
+        /* Portfolio's Experience and Blog content sits in a centered 860px
+           column; align their title and intro chips to that column's edge
+           instead of the wider section edge. */
+        #experience .section-title,
+        #blog .section-title,
+        #blog .section-intro {
+            margin-left: max(0px, calc(50% - 430px));
+        }
+        /* Answers: the outer panel takes the ink tone and the FAQ items
+           become raised cards on it, the same relationship as everywhere
+           else on the site (was inverted: near-black wells in a lighter
+           panel). */
+        .answers-panel {
+            background: #090c14;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.40);
+        }
         .faq-item {
-            background: rgba(9, 12, 20, 0.92);
-            border: 1px solid rgba(255, 255, 255, 0.10);
+            background: var(--bg-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 14px;
-            padding: 20px 22px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+        }
+        .faq-item:last-child { margin-bottom: 0; }
+        .contact-panel {
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.40);
         }
         .contact-note {
-            background: rgba(9, 12, 20, 0.92);
+            background: #090c14;
             border: 1px solid rgba(255, 255, 255, 0.10);
             border-radius: 10px;
             padding: 8px 12px;
             display: inline-block;
         }
+        /* The pricing footnote gets the same chip as the contact notes
+           instead of sitting bare on the background. */
+        .price-note {
+            background: #090c14;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 10px;
+            padding: 8px 12px;
+            display: inline-block;
+        }
+        /* Process steps (consulting) were the one section with no surface
+           at all: bare text and a broken rail floating on the background.
+           They now sit on the same ink panels as the job entries, with the
+           rail kept as the panel's left edge. */
+        .experience-timeline { gap: 16px; }
+        .experience-item {
+            background: #090c14;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-left: 2px solid var(--border-color);
+            border-radius: 14px;
+            padding: 20px 24px 8px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.40);
+        }
+        .experience-item::before { top: 27px; }
         .job-head {
             display: grid;
             grid-template-columns: 1fr auto;
