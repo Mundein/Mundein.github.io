@@ -1453,8 +1453,7 @@
         // the density ramp, the sampled pixel picks its color. Palette stays
         // faithful to the photo (deep blue sky, blue-white moon, green
         // through yellow to orange on the lit slopes). Static render; the
-        // whole layer fades out on scroll so the page returns to the flat
-        // ink ground below the hero.
+        // layer is fixed and stays up for the full page scroll.
         (function () {
             var wrap = document.getElementById("asciiWrap");
             var canvas = document.getElementById("asciiBg");
@@ -1521,22 +1520,12 @@
                 }
             }
 
-            // Fade the scene out as the hero scrolls away; flat ground below
-            var hero = document.querySelector(".hero");
-            var ticking = false;
+            // The scene is the page background: it stays at full strength
+            // for the whole scroll, behind every section (Mikey, 2026-12-14:
+            // the earlier fade-out below the hero was removed on his word)
             function applyFade() {
-                ticking = false;
-                if (!hero) { wrap.style.opacity = "0"; return; }
-                var heroH = hero.offsetHeight + 60; // hero plus sticky header
-                var y = window.scrollY || window.pageYOffset;
-                var start = heroH * 0.45, end = heroH * 1.05;
-                var t = (y - start) / (end - start);
-                t = Math.max(0, Math.min(1, t));
-                wrap.style.opacity = String(1 - t);
+                wrap.style.opacity = "1";
             }
-            window.addEventListener("scroll", function () {
-                if (!ticking) { ticking = true; window.requestAnimationFrame(applyFade); }
-            }, { passive: true });
 
             var resizeTimer = null;
             window.addEventListener("resize", function () {
