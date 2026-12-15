@@ -880,6 +880,26 @@
         .blog-title { font-size: 1.18rem; font-weight: 700; color: var(--text-primary); margin: 2px 0 4px; }
         .blog-list a:hover .blog-title { color: var(--accent); }
         .blog-excerpt { color: var(--text-secondary); margin: 0; }
+
+        /* ===== Readability panels (2026-12-14) =====
+           The brightened scene made bare section text hard to read, so the
+           text blocks sit on the same solid panels as the hero. The scene
+           stays visible in the gaps and margins around them. */
+        .job {
+            background: rgba(9, 12, 20, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 14px;
+            padding: 20px 22px;
+        }
+        .blog-list {
+            background: rgba(9, 12, 20, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 14px;
+            padding: 6px 22px;
+        }
+        .section-title, .section-intro {
+            text-shadow: 0 1px 10px rgba(5, 7, 12, 0.9), 0 0 2px rgba(5, 7, 12, 0.9);
+        }
     </style>
 
     <link rel="icon" type="image/png" href="images/MichaelWhisenandFavicon.png">
