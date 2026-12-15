@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Link Preview Metadata (Open Graph & Standard) -->
-    <title>Michael Whisenand | Fractional Operations and Labor Analytics</title>
-    <meta name="description" content="Fractional operations and labor analytics for independent operators running fleets, field crews, and multi site teams. Operations Review $1,499 flat. Evenings and weekends, Los Angeles.">
+    <title>Michael Whisenand | Business Program Manager, Fleet Operations</title>
+    <meta name="description" content="Michael Whisenand is a Business Program Manager in Los Angeles working on fleet operations, site readiness, and network infrastructure. Portfolio, experience, and fractional operations consulting.">
     <meta property="og:title" content="Michael Whisenand | Fractional Operations and Labor Analytics">
     <meta property="og:description" content="Fractional operations and labor analytics for independent operators running fleets, field crews, and multi site teams. Operations Review $1,499 flat. Evenings and weekends, Los Angeles.">
     <meta property="og:type" content="website">
@@ -176,9 +176,7 @@
         }
 
         .hero h1 span {
-            background: linear-gradient(135deg, var(--text-primary) 50%, var(--text-secondary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--text-primary);
         }
 
         .hero-description {
@@ -523,6 +521,14 @@
         .hero-inner {
             position: relative;
             z-index: 1;
+            background: rgba(9, 12, 20, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 18px;
+            padding: 42px 46px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+        @media (max-width: 700px) {
+            .hero-inner { padding: 30px 24px; }
         }
 
         /* Rotating operator size in the hero description */
@@ -796,9 +802,110 @@
                 align-items: flex-start;
             }
         }
+
+        /* ===== ASCII moonlit terrain background (mockup v2) ===== */
+        #asciiWrap {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #asciiBg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Scrim: strongest behind the hero text column, light where the sun sits,
+           heavier again toward the bottom of the viewport */
+        #asciiScrim {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to bottom, rgba(11, 15, 25, 0.55) 0%, rgba(11, 15, 25, 0.18) 30%, rgba(11, 15, 25, 0.10) 58%, rgba(11, 15, 25, 0.38) 100%),
+                linear-gradient(90deg, rgba(11, 15, 25, 0.91) 0%, rgba(11, 15, 25, 0.84) 48%, rgba(11, 15, 25, 0.34) 78%, rgba(11, 15, 25, 0.38) 100%);
+        }
+
+        /* Page content rides above the canvas */
+        main, footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* The ASCII scene replaces the hero's radial wash as the hero color moment */
+        .hero::before {
+            display: none;
+        }
+
+        /* Soft dark halo so hero type stays crisp over characters */
+        .hero h1, .hero-description, .hero-tagline, .hero-ops {
+            text-shadow: none;
+        }
+
+        /* Narrow screens: text spans the full width, so the scrim goes
+           uniformly stronger instead of favoring one side */
+        @media (max-width: 700px) {
+            #asciiScrim {
+                background:
+                    linear-gradient(rgba(11, 15, 25, 0.66), rgba(11, 15, 25, 0.66)),
+                    linear-gradient(to bottom, rgba(11, 15, 25, 0.38) 0%, rgba(11, 15, 25, 0) 30%, rgba(11, 15, 25, 0) 58%, rgba(11, 15, 25, 0.55) 100%),
+                    linear-gradient(90deg, rgba(11, 15, 25, 0.72) 0%, rgba(11, 15, 25, 0.58) 46%, rgba(11, 15, 25, 0.14) 74%, rgba(11, 15, 25, 0.32) 100%);
+            }
+        }
+    
+        /* ===== View selector (portfolio / consulting) ===== */
+        .view-switch { display: flex; justify-content: center; padding: 30px 20px 4px; position: relative; z-index: 2; }
+        .view-switch-inner { display: inline-flex; background: rgba(9, 12, 20, 0.88); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 4px; gap: 4px; }
+        .view-switch button { appearance: none; border: 0; background: transparent; color: var(--text-secondary); font: inherit; font-weight: 600; padding: 9px 28px; border-radius: 999px; cursor: pointer; }
+        .view-switch button.active { background: var(--text-primary); color: #0b0f19; }
+        body[data-view="portfolio"] .view-consulting { display: none !important; }
+        body[data-view="consulting"] .view-portfolio { display: none !important; }
+
+        /* ===== Experience list (portfolio view) ===== */
+        .job { max-width: 860px; margin: 0 auto 28px; text-align: left; }
+        .job-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; align-items: baseline; }
+        .job-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); }
+        .job-dates { color: var(--text-secondary); font-size: 0.9rem; white-space: nowrap; }
+        .job-org { color: var(--text-secondary); margin: 2px 0 6px; }
+        .job ul { margin: 0; padding-left: 18px; }
+        .job li { margin-bottom: 3px; }
+
+        /* ===== Blog list (portfolio view) ===== */
+        .blog-list { max-width: 860px; margin: 0 auto; text-align: left; list-style: none; padding: 0; }
+        .blog-list li { border-bottom: 1px solid rgba(255, 255, 255, 0.10); padding: 18px 2px; }
+        .blog-list li:first-child { border-top: 1px solid rgba(255, 255, 255, 0.10); }
+        .blog-list a { text-decoration: none; }
+        .blog-date { color: var(--text-secondary); font-size: 0.85rem; }
+        .blog-title { font-size: 1.18rem; font-weight: 700; color: var(--text-primary); margin: 2px 0 4px; }
+        .blog-list a:hover .blog-title { color: var(--accent); }
+        .blog-excerpt { color: var(--text-secondary); margin: 0; }
     </style>
+
+    <link rel="icon" type="image/png" href="images/MichaelWhisenandFavicon.png">
+    <link rel="apple-touch-icon" href="images/MichaelWhisenandFavicon.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Michael Whisenand",
+      "jobTitle": "Business Program Manager",
+      "url": "https://mwhisenand.com",
+      "address": { "@type": "PostalAddress", "addressLocality": "Los Angeles", "addressRegion": "CA" },
+      "sameAs": [
+        "https://linkedin.com/in/michaelwhisenand",
+        "https://github.com/Mundein"
+      ]
+    }
+    </script>
 </head>
-<body>
+<body data-view="portfolio">
+
+    <!-- ASCII moonlit terrain background (mockup v2) -->
+    <div id="asciiWrap" aria-hidden="true">
+        <canvas id="asciiBg"></canvas>
+        <div id="asciiScrim"></div>
+    </div>
 
     <!-- Header Navigation -->
     <header>
@@ -809,11 +916,13 @@
             </a>
             <nav>
                 <ul>
-                    <li><a href="#background">Background</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#pricing">Pricing</a></li>
-                    <li><a href="#process">Process</a></li>
-                    <li><a href="#answers">Answers</a></li>
+                    <li class="view-portfolio"><a href="#experience">Experience</a></li>
+                    <li class="view-portfolio"><a href="#projects">Projects</a></li>
+                    <li class="view-portfolio"><a href="#blog">Blog</a></li>
+                    <li class="view-consulting"><a href="#background">Background</a></li>
+                    <li class="view-consulting"><a href="#pricing">Pricing</a></li>
+                    <li class="view-consulting"><a href="#process">Process</a></li>
+                    <li class="view-consulting"><a href="#answers">Answers</a></li>
                     <li><a href="about.html">Personal Bio</a></li>
                 </ul>
             </nav>
@@ -821,8 +930,33 @@
     </header>
 
     <main>
+        <!-- View selector -->
+        <div class="view-switch" role="tablist" aria-label="Choose what to see">
+            <div class="view-switch-inner">
+                <button id="btnPortfolio" class="active" onclick="setView('portfolio')">Portfolio</button>
+                <button id="btnConsulting" onclick="setView('consulting')">Consulting</button>
+            </div>
+        </div>
+
+        <!-- Portfolio hero -->
+        <section id="heroPortfolio" class="hero view-portfolio">
+            <div class="hero-inner">
+                <div class="hero-tagline">Business Program Manager · Fleet Operations · Site Readiness</div>
+                <h1>
+                    I take messy operations and <span>get them organized.</span>
+                </h1>
+                <p class="hero-description">
+                    I started on the floor driving autonomous vehicles in Santa Monica. I taught other people to drive them, supervised the site, ran the site, and ended up planning labor for over 1,000 people across 10 markets. These days I support Waymo, running network readiness for fleet depots and the automated gate access rollout.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#experience" class="btn btn-primary">See Experience</a>
+                    <a href="#projects" class="btn btn-secondary">Technical Projects</a>
+                    <a href="https://linkedin.com/in/michaelwhisenand" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn &#8599;</a>
+                </div>
+            </div>
+        </section>
         <!-- Hero Section -->
-        <section id="about" class="hero">
+        <section id="about" class="hero view-consulting">
             <div class="hero-inner">
                 <div class="hero-tagline">Fractional Operations & Labor Analytics</div>
                 <h1>
@@ -842,7 +976,7 @@
 
 
         <!-- What You Get Section -->
-        <section id="background">
+        <section id="background" class="view-consulting">
             <h2 class="section-title">What You Get</h2>
             <p class="section-intro">A review that ends in numbers and a plan, not a slide deck.</p>
             <div class="projects-grid">
@@ -903,7 +1037,63 @@
 
         <!-- Pricing Section -->
         <!-- Projects Section -->
-        <section id="projects">
+        
+        <!-- Experience Section (portfolio view) -->
+        <section id="experience" class="view-portfolio">
+            <h2 class="section-title">Experience</h2>
+
+            <div class="job">
+                <div class="job-head"><span class="job-title">Business Program Manager</span><span class="job-dates">Jul 2026 to Present</span></div>
+                <div class="job-org">Magnit Global, supporting Waymo · Los Angeles, CA</div>
+                <ul>
+                    <li>Run network readiness for Waymo fleet depots, coordinating the network side of site launches</li>
+                    <li>Own the automated gate access rollout end to end, from vendor security review through installation, with the global rollout now underway</li>
+                    <li>Develop the deployment frameworks for depot networks and gate infrastructure used across Operations, Real Estate, and Network Engineering, scaled to what the fleet actually needs</li>
+                    <li>Build unified readiness tracking and report site status and launch risks weekly to senior and executive leadership</li>
+                </ul>
+            </div>
+
+            <div class="job">
+                <div class="job-head"><span class="job-title">Labor Planning Analyst</span><span class="job-dates">Apr 2026 to May 2026</span></div>
+                <div class="job-org">Transdev North America</div>
+                <ul>
+                    <li>Built the labor planning program from scratch, 40+ models across 10 markets covering 1,000+ employees</li>
+                    <li>Forecast staffing demand and built schedules around it, reducing overstaffing</li>
+                    <li>Presented recommendations to senior leadership. Other teams adopted the tools I built</li>
+                    <li>Led four people and managed an intern</li>
+                </ul>
+            </div>
+
+            <div class="job">
+                <div class="job-head"><span class="job-title">Operations Manager</span><span class="job-dates">Oct 2025 to Apr 2026</span></div>
+                <div class="job-org">Transdev North America · Santa Monica, CA</div>
+                <ul>
+                    <li>Ran daily operations at the Santa Monica site. Two site supervisors and six leads reported to me</li>
+                    <li>Led weekly scheduling for 100+ people and supervised 60+ per shift</li>
+                    <li>Served as the main point of contact for the Waymo client team</li>
+                    <li>Built a system to track overtime and set up standard reporting in Google Sheets and Looker Studio</li>
+                </ul>
+            </div>
+
+            <div class="job">
+                <div class="job-head"><span class="job-title">Operations Supervisor</span><span class="job-dates">Jun 2025 to Oct 2025</span></div>
+                <div class="job-org">Transdev North America · Santa Monica, CA</div>
+                <ul>
+                    <li>Supervised up to 60 operators per shift and handled instructor, lead, and operator scheduling</li>
+                    <li>Team held a 98% vehicle availability rate and cut overtime by 50% through better scheduling</li>
+                </ul>
+            </div>
+
+            <div class="job">
+                <div class="job-head"><span class="job-title">Lead Instructor · AV Instructor · Autonomous Vehicle Operator</span><span class="job-dates">Aug 2024 to Jun 2025</span></div>
+                <div class="job-org">Transdev North America · Santa Monica, CA</div>
+                <ul>
+                    <li>Started by driving and monitoring autonomous vehicles, then trained and signed off new operators, then led the instructor team that owned training quality</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="projects" class="view-portfolio">
             <h2 class="section-title">Technical Projects</h2>
             <div class="projects-grid">
 
@@ -977,7 +1167,31 @@
             </div>
         </section>
 
-        <section id="pricing">
+        
+        <!-- Blog Section (portfolio view) -->
+        <section id="blog" class="view-portfolio">
+            <h2 class="section-title">Blog</h2>
+            <p class="section-intro">Notes on the things I build after work.</p>
+
+            <ul class="blog-list">
+                <li>
+                    <a href="blog/deskhub.html">
+                        <div class="blog-date">December 14, 2026</div>
+                        <div class="blog-title">Building DeskHub, a desk display that runs my house</div>
+                        <p class="blog-excerpt">I kept checking my phone for things my house already knew, so I built a little touchscreen that holds all of it. It fought me for weeks. It is winning now.</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="blog/sorrel.html">
+                        <div class="blog-date">December 14, 2026</div>
+                        <div class="blog-title">Sorrel, the simulated life running in my closet</div>
+                        <p class="blog-excerpt">She has lived over 900 days of simulated life on a server in my closet. I built her world, and most days I just watch what she does with it.</p>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <section id="pricing" class="view-consulting">
             <h2 class="section-title">Pricing</h2>
             <p class="section-intro">Three ways in. Prices flat, stated up front.</p>
             <div class="projects-grid">
@@ -1073,7 +1287,7 @@
         </section>
 
         <!-- Process Section -->
-        <section id="process">
+        <section id="process" class="view-consulting">
             <h2 class="section-title">How It Works</h2>
             <p class="section-intro">Mostly in writing, by text and email. A call when it helps.</p>
             <div class="experience-timeline">
@@ -1132,7 +1346,7 @@
         </section>
 
         <!-- Straight Answers Section -->
-        <section id="answers">
+        <section id="answers" class="view-consulting">
             <h2 class="section-title">Straight Answers</h2>
             <div class="answers-panel">
 
@@ -1165,7 +1379,7 @@
         </section>
 
         <!-- Contact Section -->
-        <section id="start">
+        <section id="start" class="view-consulting">
             <h2 class="section-title">Start With a Text</h2>
             <div class="contact-panel">
                 <p>Tell me what you run and roughly how many vehicles or crew you carry. That is enough to start.</p>
@@ -1230,5 +1444,126 @@
 
     </script>
 
+    <script>
+        // ===== ASCII moonlit terrain (mockup v2) =====
+        // Image-to-ASCII, the way the reference works: a detailed source
+        // photograph (source-scene.png, a large moon over layered mountain
+        // terrain) is downsampled to a fine character grid and redrawn as
+        // colored monospace characters: brightness picks the character from
+        // the density ramp, the sampled pixel picks its color. Palette stays
+        // faithful to the photo (deep blue sky, blue-white moon, green
+        // through yellow to orange on the lit slopes). Static render; the
+        // whole layer fades out on scroll so the page returns to the flat
+        // ink ground below the hero.
+        (function () {
+            var wrap = document.getElementById("asciiWrap");
+            var canvas = document.getElementById("asciiBg");
+            if (!wrap || !canvas) { return; }
+            var ctx = canvas.getContext("2d");
+            var CELL_W = window.innerWidth < 700 ? 4 : 5, CELL_H = window.innerWidth < 700 ? 7 : 8;
+            var RAMP = " ..·:;+*x%#@"; // sparse dots in the dark, dense glyphs in the light
+
+            var img = new Image();
+            var ready = false;
+            img.onload = function () { ready = true; render(); applyFade(); };
+            img.src = "source-scene.png";
+
+            function render() {
+                if (!ready) { return; }
+                var w = window.innerWidth, h = window.innerHeight;
+                canvas.width = w; canvas.height = h;
+                var cols = Math.ceil(w / CELL_W), rows = Math.ceil(h / CELL_H);
+
+                // Cover-fit the photo into the viewport. Wide screens crop
+                // the sides around the center; narrow screens anchor the
+                // crop toward the moon so it stays in frame.
+                var iw = img.naturalWidth, ih = img.naturalHeight;
+                var ia = iw / ih, va = w / h;
+                var sx, sy, sw, sh;
+                if (ia > va) {
+                    sh = ih; sw = sh * va;
+                    var anchorX = w < 700 ? 0.62 : 0.5;
+                    sx = (iw - sw) * anchorX; sy = 0;
+                } else {
+                    sw = iw; sh = sw / va;
+                    sx = 0; sy = (ih - sh) * 0.35;
+                }
+
+                var small = document.createElement("canvas");
+                small.width = cols; small.height = rows;
+                var sm = small.getContext("2d", { willReadFrequently: true });
+                sm.drawImage(img, sx, sy, sw, sh, 0, 0, cols, rows);
+                var data = sm.getImageData(0, 0, cols, rows).data;
+
+                ctx.clearRect(0, 0, w, h);
+                ctx.font = "700 " + CELL_H + "px ui-monospace, Menlo, Consolas, monospace";
+                ctx.textBaseline = "top";
+                var lastStyle = "";
+                for (var row = 0; row < rows; row++) {
+                    for (var col = 0; col < cols; col++) {
+                        var i = (row * cols + col) * 4;
+                        var r = data[i], g = data[i + 1], b = data[i + 2];
+                        var lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+                        if (lum < 0.020) { continue; } // near-black stays empty, ground shows through
+                        var idx = Math.min(RAMP.length - 1, Math.floor(Math.pow(lum, 0.55) * RAMP.length));
+                        var ch = RAMP.charAt(idx);
+                        if (ch === " ") { continue; }
+                        // Saturate and lift so the sampled colors carry the
+                        // reference's range on the ink ground
+                        var avg = (r + g + b) / 3;
+                        var rr = Math.min(255, ((avg + (r - avg) * 1.45) * 1.52) | 0);
+                        var gg = Math.min(255, ((avg + (g - avg) * 1.45) * 1.52) | 0);
+                        var bb = Math.min(255, ((avg + (b - avg) * 1.45) * 1.52) | 0);
+                        var style = "rgb(" + rr + "," + gg + "," + bb + ")";
+                        if (style !== lastStyle) { ctx.fillStyle = style; lastStyle = style; }
+                        ctx.fillText(ch, col * CELL_W, row * CELL_H);
+                    }
+                }
+            }
+
+            // Fade the scene out as the hero scrolls away; flat ground below
+            var hero = document.querySelector(".hero");
+            var ticking = false;
+            function applyFade() {
+                ticking = false;
+                if (!hero) { wrap.style.opacity = "0"; return; }
+                var heroH = hero.offsetHeight + 60; // hero plus sticky header
+                var y = window.scrollY || window.pageYOffset;
+                var start = heroH * 0.45, end = heroH * 1.05;
+                var t = (y - start) / (end - start);
+                t = Math.max(0, Math.min(1, t));
+                wrap.style.opacity = String(1 - t);
+            }
+            window.addEventListener("scroll", function () {
+                if (!ticking) { ticking = true; window.requestAnimationFrame(applyFade); }
+            }, { passive: true });
+
+            var resizeTimer = null;
+            window.addEventListener("resize", function () {
+                if (resizeTimer) { clearTimeout(resizeTimer); }
+                resizeTimer = setTimeout(function () { render(); applyFade(); }, 200);
+            });
+
+            render();
+            applyFade();
+        })();
+    </script>
+
+
+    <script>
+        // Portfolio / Consulting view selector. Portfolio is the default;
+        // #consulting in the URL opens the consulting view directly, so
+        // outreach links can point straight at it.
+        function setView(v) {
+            document.body.setAttribute("data-view", v);
+            document.getElementById("btnPortfolio").classList.toggle("active", v === "portfolio");
+            document.getElementById("btnConsulting").classList.toggle("active", v === "consulting");
+            if (history.replaceState) { history.replaceState(null, "", v === "consulting" ? "#consulting" : "#portfolio"); }
+            window.scrollTo(0, 0);
+        }
+        (function () {
+            if (location.hash.indexOf("consulting") > -1) { setView("consulting"); }
+        })();
+    </script>
 </body>
 </html>
