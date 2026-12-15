@@ -863,7 +863,7 @@
         body[data-view="consulting"] .view-portfolio { display: none !important; }
 
         /* ===== Experience list (portfolio view) ===== */
-        .job { max-width: 860px; margin: 0 auto 28px; text-align: left; }
+        .job { max-width: 860px; margin: 0 auto 12px; text-align: left; }
         .job-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; align-items: baseline; }
         .job-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); }
         .job-dates { color: var(--text-secondary); font-size: 0.9rem; white-space: nowrap; }
@@ -932,6 +932,22 @@
             padding: 8px 12px;
             display: inline-block;
         }
+        .job-head { display: flex; align-items: center; gap: 10px; }
+        .job-head .job-dates { margin-left: auto; }
+        .job-toggle {
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.8rem;
+            line-height: 1;
+            padding: 5px 9px;
+            flex: none;
+        }
+        .job-toggle .chev { display: inline-block; transition: transform 0.2s ease; }
+        .job-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+        .job.collapsed ul { display: none; }
     </style>
 
     <link rel="icon" type="image/png" href="images/MichaelWhisenandFavicon.png">
@@ -1095,7 +1111,7 @@
             <h2 class="section-title">Experience</h2>
 
             <div class="job">
-                <div class="job-head"><span class="job-title">Business Program Manager</span><span class="job-dates">Jul 2026 to Present</span></div>
+                <div class="job-head"><span class="job-title">Business Program Manager</span><span class="job-dates">Jul 2026 to Present</span><button class="job-toggle" type="button" aria-expanded="true" aria-label="Toggle job details"><span class="chev">▾</span></button></div>
                 <div class="job-org">Magnit Global, supporting Waymo · Los Angeles, CA</div>
                 <ul>
                     <li>Run network readiness for Waymo fleet depots, coordinating the network side of site launches</li>
@@ -1105,8 +1121,8 @@
                 </ul>
             </div>
 
-            <div class="job">
-                <div class="job-head"><span class="job-title">Labor Planning Analyst</span><span class="job-dates">Apr 2026 to May 2026</span></div>
+            <div class="job collapsed">
+                <div class="job-head"><span class="job-title">Labor Planning Analyst</span><span class="job-dates">Apr 2026 to May 2026</span><button class="job-toggle" type="button" aria-expanded="false" aria-label="Toggle job details"><span class="chev">▾</span></button></div>
                 <div class="job-org">Transdev North America</div>
                 <ul>
                     <li>Built the labor planning program from scratch, covering 1,000+ employees across 11 West Coast markets</li>
@@ -1117,8 +1133,8 @@
                 </ul>
             </div>
 
-            <div class="job">
-                <div class="job-head"><span class="job-title">Operations Manager</span><span class="job-dates">Oct 2025 to Apr 2026</span></div>
+            <div class="job collapsed">
+                <div class="job-head"><span class="job-title">Operations Manager</span><span class="job-dates">Oct 2025 to Apr 2026</span><button class="job-toggle" type="button" aria-expanded="false" aria-label="Toggle job details"><span class="chev">▾</span></button></div>
                 <div class="job-org">Transdev North America · Santa Monica, CA</div>
                 <ul>
                     <li>Ran the depot readiness project for the launch of Waymo's Ojai vehicle across the Los Angeles depots. The larger vehicle no longer fit the Jaguar footprint, so parking layouts and charger mapping had to be rebuilt, and I worked double shifts to get the depots ready for autonomous launch</li>
@@ -1130,8 +1146,8 @@
                 </ul>
             </div>
 
-            <div class="job">
-                <div class="job-head"><span class="job-title">Operations Supervisor</span><span class="job-dates">Jun 2025 to Oct 2025</span></div>
+            <div class="job collapsed">
+                <div class="job-head"><span class="job-title">Operations Supervisor</span><span class="job-dates">Jun 2025 to Oct 2025</span><button class="job-toggle" type="button" aria-expanded="false" aria-label="Toggle job details"><span class="chev">▾</span></button></div>
                 <div class="job-org">Transdev North America · Santa Monica, CA</div>
                 <ul>
                     <li>Supervised up to 60 operators per shift and handled instructor, lead, and operator scheduling</li>
@@ -1139,8 +1155,8 @@
                 </ul>
             </div>
 
-            <div class="job">
-                <div class="job-head"><span class="job-title">Lead Instructor · AV Instructor · Autonomous Vehicle Operator</span><span class="job-dates">Aug 2024 to Jun 2025</span></div>
+            <div class="job collapsed">
+                <div class="job-head"><span class="job-title">Lead Instructor · AV Instructor · Autonomous Vehicle Operator</span><span class="job-dates">Aug 2024 to Jun 2025</span><button class="job-toggle" type="button" aria-expanded="false" aria-label="Toggle job details"><span class="chev">▾</span></button></div>
                 <div class="job-org">Transdev North America · Santa Monica, CA</div>
                 <ul>
                     <li>Started by driving and monitoring autonomous vehicles, then trained and signed off new operators, then led the instructor team that owned training quality</li>
@@ -1685,6 +1701,14 @@ if (projectsToggle) {
         grid.classList.toggle('expanded', !open);
         projectsToggle.innerHTML = !open ? 'Show fewer projects <span class="chev">▾</span>' : 'Show all projects <span class="chev">▾</span>';
     });
+
+document.querySelectorAll('.job-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        var job = btn.closest('.job');
+        var collapsed = job.classList.toggle('collapsed');
+        btn.setAttribute('aria-expanded', String(!collapsed));
+    });
+});
 }
 </script>
 </body>
