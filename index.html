@@ -823,8 +823,8 @@
             position: absolute;
             inset: 0;
             background:
-                linear-gradient(to bottom, rgba(11, 15, 25, 0.55) 0%, rgba(11, 15, 25, 0.18) 30%, rgba(11, 15, 25, 0.10) 58%, rgba(11, 15, 25, 0.38) 100%),
-                linear-gradient(90deg, rgba(11, 15, 25, 0.91) 0%, rgba(11, 15, 25, 0.84) 48%, rgba(11, 15, 25, 0.34) 78%, rgba(11, 15, 25, 0.38) 100%);
+                linear-gradient(to bottom, rgba(11, 15, 25, 0.28) 0%, rgba(11, 15, 25, 0.08) 30%, rgba(11, 15, 25, 0.04) 58%, rgba(11, 15, 25, 0.18) 100%),
+                linear-gradient(90deg, rgba(11, 15, 25, 0.45) 0%, rgba(11, 15, 25, 0.38) 48%, rgba(11, 15, 25, 0.12) 78%, rgba(11, 15, 25, 0.16) 100%);
         }
 
         /* Page content rides above the canvas */
@@ -848,9 +848,9 @@
         @media (max-width: 700px) {
             #asciiScrim {
                 background:
-                    linear-gradient(rgba(11, 15, 25, 0.66), rgba(11, 15, 25, 0.66)),
-                    linear-gradient(to bottom, rgba(11, 15, 25, 0.38) 0%, rgba(11, 15, 25, 0) 30%, rgba(11, 15, 25, 0) 58%, rgba(11, 15, 25, 0.55) 100%),
-                    linear-gradient(90deg, rgba(11, 15, 25, 0.72) 0%, rgba(11, 15, 25, 0.58) 46%, rgba(11, 15, 25, 0.14) 74%, rgba(11, 15, 25, 0.32) 100%);
+                    linear-gradient(rgba(11, 15, 25, 0.34), rgba(11, 15, 25, 0.34)),
+                    linear-gradient(to bottom, rgba(11, 15, 25, 0.20) 0%, rgba(11, 15, 25, 0) 30%, rgba(11, 15, 25, 0) 58%, rgba(11, 15, 25, 0.28) 100%),
+                    linear-gradient(90deg, rgba(11, 15, 25, 0.38) 0%, rgba(11, 15, 25, 0.28) 46%, rgba(11, 15, 25, 0.06) 74%, rgba(11, 15, 25, 0.14) 100%);
             }
         }
     
@@ -1503,16 +1503,17 @@
                         var i = (row * cols + col) * 4;
                         var r = data[i], g = data[i + 1], b = data[i + 2];
                         var lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-                        if (lum < 0.020) { continue; } // near-black stays empty, ground shows through
-                        var idx = Math.min(RAMP.length - 1, Math.floor(Math.pow(lum, 0.55) * RAMP.length));
+                        if (lum < 0.008) { continue; } // only true black stays empty
+                        var idx = Math.min(RAMP.length - 1, Math.floor(Math.pow(lum, 0.42) * RAMP.length));
                         var ch = RAMP.charAt(idx);
                         if (ch === " ") { continue; }
-                        // Saturate and lift so the sampled colors carry the
-                        // reference's range on the ink ground
+                        // Saturate and lift hard so the scene reads bright
+                        // against the ink ground (Mikey, 2026-12-14: the first
+                        // tuning rendered too dark to see)
                         var avg = (r + g + b) / 3;
-                        var rr = Math.min(255, ((avg + (r - avg) * 1.45) * 1.52) | 0);
-                        var gg = Math.min(255, ((avg + (g - avg) * 1.45) * 1.52) | 0);
-                        var bb = Math.min(255, ((avg + (b - avg) * 1.45) * 1.52) | 0);
+                        var rr = Math.min(255, ((avg + (r - avg) * 1.55) * 2.15) | 0);
+                        var gg = Math.min(255, ((avg + (g - avg) * 1.55) * 2.15) | 0);
+                        var bb = Math.min(255, ((avg + (b - avg) * 1.55) * 2.15) | 0);
                         var style = "rgb(" + rr + "," + gg + "," + bb + ")";
                         if (style !== lastStyle) { ctx.fillStyle = style; lastStyle = style; }
                         ctx.fillText(ch, col * CELL_W, row * CELL_H);
