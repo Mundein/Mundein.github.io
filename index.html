@@ -1702,17 +1702,17 @@
                         var i = (row * cols + col) * 4;
                         var r = data[i], g = data[i + 1], b = data[i + 2];
                         var lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-                        if (lum < 0.008) { continue; } // only true black stays empty
-                        var idx = Math.min(RAMP.length - 1, Math.floor(Math.pow(lum, 0.42) * RAMP.length));
+                        if (lum < 0.002) { continue; } // only true black stays empty
+                        var idx = Math.min(RAMP.length - 1, Math.floor(Math.pow(lum, 0.27) * RAMP.length));
                         var ch = RAMP.charAt(idx);
                         if (ch === " ") { continue; }
                         // Saturate and lift hard so the scene reads bright
                         // against the ink ground (Mikey, 2026-12-14: the first
                         // tuning rendered too dark to see)
                         var avg = (r + g + b) / 3;
-                        var rr = Math.min(255, ((avg + (r - avg) * 1.55) * 2.15) | 0);
-                        var gg = Math.min(255, ((avg + (g - avg) * 1.55) * 2.15) | 0);
-                        var bb = Math.min(255, ((avg + (b - avg) * 1.55) * 2.15) | 0);
+                        var rr = Math.min(255, ((avg + (r - avg) * 2.8) * 8.5) | 0);
+                        var gg = Math.min(255, ((avg + (g - avg) * 2.8) * 8.5) | 0);
+                        var bb = Math.min(255, ((avg + (b - avg) * 2.8) * 8.5) | 0);
                         var style = "rgb(" + rr + "," + gg + "," + bb + ")";
                         if (style !== lastStyle) { ctx.fillStyle = style; lastStyle = style; }
                         ctx.fillText(ch, col * CELL_W, row * CELL_H);
