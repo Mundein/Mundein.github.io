@@ -96,10 +96,34 @@
         for (var x = 0; x < cols; x++) {
           var i = (y * cols + x) * 4;
           var r = data[i], g = data[i + 1], b = data[i + 2];
+          // Luminance: one brightness number (0..1) per pixel, weighted
+          // toward green because eyes are most sensitive to it. This is
+          // the same weighting the homepage uses.
           var lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-          var ch = RAMP[Math.min(RAMP.length - 1, Math.floor(lum * RAMP.length))];
+          // Homepage "option 7" tuning, step 1: only true black stays
+          // empty. Everything else gets a glyph, so faint sky and shadow
+          // detail still shows instead of dropping out.
+          if (lum < 0.006) { continue; }
+          // Step 2: pick the glyph from the density ramp using a power
+          // curve (lum^0.38) instead of raw luminance. Raising a small
+          // fraction to a power below 1 pushes it up a lot (0.01 becomes
+          // about 0.29), so dark areas land on denser, more visible
+          // glyphs while bright areas still top out at the ramp's end.
+          var idx = Math.min(RAMP.length - 1, Math.floor(Math.pow(lum, 0.38) * RAMP.length));
+          var ch = RAMP.charAt(idx);
           if (ch === " ") { continue; }
-          var style = "rgb(" + r + "," + g + "," + b + ")";
+          // Step 3: saturate, then lift. avg is the pixel's gray level;
+          // pushing each channel 1.85x away from that average deepens the
+          // color (blues bluer, oranges more orange) without shifting
+          // hue. Multiplying by 3.0 then lifts the whole scene so it
+          // reads bright against the ink ground, and Math.min clamps
+          // each channel at 255, the brightest a channel can be. The
+          // "| 0" just truncates the result to a whole number.
+          var avg = (r + g + b) / 3;
+          var rr = Math.min(255, ((avg + (r - avg) * 1.85) * 3.0) | 0);
+          var gg = Math.min(255, ((avg + (g - avg) * 1.85) * 3.0) | 0);
+          var bb = Math.min(255, ((avg + (b - avg) * 1.85) * 3.0) | 0);
+          var style = "rgb(" + rr + "," + gg + "," + bb + ")";
           if (style !== last) { ctx.fillStyle = style; last = style; }
           ctx.fillText(ch, x * CELL_W, y * CELL_H);
         }
