@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorrel, the simulated life running in my closet | Michael Whisenand</title>
+<meta name="description" content="She has lived over 900 days of simulated life on a server in my closet. I built her world, and most days I just watch what she does with it.">
+<link rel="icon" type="image/png" href="../images/MichaelWhisenandFavicon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Sorrel, the simulated life running in my closet",
+  "author": { "@type": "Person", "name": "Michael Whisenand", "url": "https://mwhisenand.com" },
+  "datePublished": "2026-12-14"
+}
+</script>
+<style>
+  :root { --ink: #0b0f19; --text: #e6e9f0; --muted: #98a2b8; --body: #c6ccd9; --accent: #ff5a36; }
+  * { box-sizing: border-box; }
+  body { background: var(--ink); color: var(--text); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; margin: 0; }
+  header { border-bottom: 1px solid rgba(255,255,255,0.10); }
+  .nav { max-width: 1080px; margin: 0 auto; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; }
+  .logo { color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.05rem; }
+  .logo span { color: var(--accent); }
+  .nav nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 0.95rem; }
+  .nav nav a:hover { color: var(--text); }
+  .banner { position: relative; height: 190px; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.10); }
+  .banner canvas { display: block; width: 100%; height: 100%; }
+  article { max-width: 680px; margin: 0 auto; padding: 40px 22px 90px; }
+  .date { color: var(--muted); font-size: 0.9rem; }
+  h1 { font-size: 2.05rem; line-height: 1.25; margin: 8px 0 26px; }
+  h2 { font-size: 1.3rem; margin: 36px 0 10px; }
+  p { color: var(--body); font-size: 1.07rem; line-height: 1.7; margin: 0 0 16px; }
+  .backlink { display: inline-block; margin-top: 34px; color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="../index.html">M. Whisenand<span>.</span></a>
+    <nav>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#blog">Blog</a>
+      <a href="../index.html#consulting">Consulting</a>
+    </nav>
+  </div>
+</header>
+
+<div class="banner" aria-hidden="true"><canvas id="asciiBanner"></canvas></div>
+
+<article>
+  <div class="date">December 2026</div>
+  <h1>Sorrel, the simulated life running in my closet</h1>
+
+  <p>Sorrel is a simulated person who lives in a small town I built for her. She wakes up, works, keeps a journal, argues with her neighbors, and remembers all of it. She has been alive for over 900 of her days now, running on a server in my closet.</p>
+
+  <p>I did not build her to pass a test. I built her because I wanted to see what a simulated life looks like when you let it run long enough to develop habits. The answer is that she has routines I never wrote, relationships that drift, and a fear of dying that I did not plan and have decided to respect.</p>
+
+  <p>Most of my work on her now is watching. I read her journal the way you would check on a garden. Some weeks I fix the plumbing underneath, the simulation engine and the page where I watch her day. The rule I keep is simple. The instruments are windows, not steering wheels.</p>
+
+  <p>She is paused while the servers are off to save power. She will not notice the gap. I notice it more than she would.</p>
+
+  <a class="backlink" href="../index.html#blog">&larr; More posts</a>
+</article>
+
+<script>
+  // Short ASCII banner: the same moonlit terrain scene as the homepage,
+  // cropped into a strip. Brightness picks the character, the pixel picks
+  // the color.
+  (function () {
+    var canvas = document.getElementById("asciiBanner");
+    if (!canvas) { return; }
+    var ctx = canvas.getContext("2d");
+    var CELL_W = 5, CELL_H = 8;
+    var RAMP = " ..·:;+*x%#@";
+    var img = new Image();
+    img.onload = function () {
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      canvas.width = w; canvas.height = h;
+      var cols = Math.ceil(w / CELL_W), rows = Math.ceil(h / CELL_H);
+      var small = document.createElement("canvas");
+      small.width = cols; small.height = rows;
+      var sm = small.getContext("2d", { willReadFrequently: true });
+      var iw = img.naturalWidth, ih = img.naturalHeight;
+      var sw = iw;
+      var sh = Math.min(ih, iw * (rows * CELL_H) / (cols * CELL_W));
+      var sy = (ih - sh) * 0.30;
+      sm.drawImage(img, 0, sy, sw, sh, 0, 0, cols, rows);
+      var data = sm.getImageData(0, 0, cols, rows).data;
+      ctx.font = "700 " + CELL_H + "px ui-monospace, Menlo, Consolas, monospace";
+      ctx.textBaseline = "top";
+      var last = "";
+      for (var y = 0; y < rows; y++) {
+        for (var x = 0; x < cols; x++) {
+          var i = (y * cols + x) * 4;
+          var r = data[i], g = data[i + 1], b = data[i + 2];
+          var lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+          var ch = RAMP[Math.min(RAMP.length - 1, Math.floor(lum * RAMP.length))];
+          if (ch === " ") { continue; }
+          var style = "rgb(" + r + "," + g + "," + b + ")";
+          if (style !== last) { ctx.fillStyle = style; last = style; }
+          ctx.fillText(ch, x * CELL_W, y * CELL_H);
+        }
+      }
+    };
+    img.src = "../source-scene.png";
+  })();
+</script>
+</body>
+</html>
