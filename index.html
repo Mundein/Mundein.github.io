@@ -1795,7 +1795,9 @@
             var hero = document.getElementById(view === "consulting" ? "about" : "heroPortfolio");
             if (!hero) { return; }
             var top = hero.getBoundingClientRect().top + window.scrollY + hero.offsetHeight;
-            var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+            var footer = document.querySelector("footer");
+            var docH = footer ? footer.getBoundingClientRect().bottom + window.scrollY
+                                : Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
             veil.style.top = top + "px";
             veil.style.height = Math.max(0, docH - top) + "px";
         }
